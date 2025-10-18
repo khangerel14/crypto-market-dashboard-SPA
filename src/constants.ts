@@ -1,10 +1,8 @@
-// ------- Types -------
 export type Currency = 'USD' | 'EUR' | 'MNT';
 export type Language = 'en' | 'mn';
 export type ChartType = 'line' | 'candle' | 'area';
 export type Option = { value: string; label: string; symbol?: string };
 
-// ------- Constants -------
 export const CURRENCIES: Option[] = [
   { value: 'USD', label: 'USD', symbol: '$' },
   { value: 'EUR', label: 'EUR', symbol: '€' },

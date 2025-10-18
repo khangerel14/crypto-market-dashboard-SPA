@@ -275,7 +275,6 @@ export function PriceChart({
         className
       )}
     >
-      {/* Header */}
       <div className='p-6 border-b border-gray-200 dark:border-gray-800'>
         <div className='flex items-center justify-between mb-4'>
           <div className='flex items-center gap-3'>
@@ -303,7 +302,6 @@ export function PriceChart({
             </div>
           </div>
           <div className='flex items-center gap-2'>
-            {/* Chart Type Controls */}
             <div className='flex items-center gap-1 p-1 bg-gray-100 dark:bg-gray-800 rounded-lg'>
               <Button
                 size='sm'
@@ -332,7 +330,6 @@ export function PriceChart({
             </div>
           </div>
         </div>
-        {/* Timeframe Selection */}
         <div className='flex items-center gap-2'>
           {TIMEFRAMES.map((tf) => (
             <Button
@@ -347,7 +344,6 @@ export function PriceChart({
           ))}
         </div>
       </div>
-      {/* Chart */}
       <div className='p-6'>
         <AnimatePresence mode='wait'>
           <motion.div

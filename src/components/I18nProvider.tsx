@@ -11,7 +11,6 @@ const I18nContext = createContext<I18nContextType | undefined>(undefined);
 
 const translations = {
   en: {
-    // Common
     loading: 'Loading...',
     error: 'Error',
     retry: 'Retry',
@@ -27,8 +26,6 @@ const translations = {
     language: 'Language',
     english: 'English',
     mongolian: 'Mongolian',
-
-    // Market Table
     rank: 'Rank',
     name: 'Name',
     coin: 'Coin',
@@ -51,7 +48,6 @@ const translations = {
     noCoinsFound: 'No coins found matching your search.',
     liveCryptocurrencyPrices: 'Live cryptocurrency prices and market data',
 
-    // Market Overview
     marketOverview: 'Market Overview',
     marketOverviewSubtitle: 'Real-time cryptocurrency market data and insights',
     totalVolume24h: 'Total Volume 24h',
@@ -69,17 +65,14 @@ const translations = {
     sentiment: 'Sentiment',
     optimistic: 'Optimistic',
 
-    // Global Stats
     totalQuoteVolume: 'Total Quote Volume',
     btcDominanceByQuoteVol: 'BTC Dominance (by quote vol)',
     marketsTracked: 'Markets Tracked',
     spotUsdtPairs: 'Spot (USDT pairs)',
 
-    // Top Movers
     topGainers: 'Top Gainers',
     topLosers: 'Top Losers',
 
-    // Coin Detail Modal
     overview: 'Overview',
     chart: 'Chart',
     statistics: 'Statistics',
@@ -107,13 +100,11 @@ const translations = {
     volumeChange: 'Volume Change',
     marketShare: 'Market Share',
 
-    // Favorites Sheet
     noFavoritesYet: 'No Favorites Yet',
     clickStarToAdd:
       'Click the star icon next to any cryptocurrency to add it to your favorites list.',
     yourFavorites: 'Your Favorites',
 
-    // Pagination
     showing: 'Showing',
     to: 'to',
     of: 'of',
@@ -124,19 +115,16 @@ const translations = {
     page: 'Page',
     noItemsToDisplay: 'No items to display',
 
-    // Filters and Settings
     showSparklines: 'Show Sparklines',
     currency: 'Currency',
     theme: 'Theme',
     allCoins: 'All Coins',
     favoritesOnly: 'Favorites Only',
 
-    // Stats
     totalMarketCap: 'Total Market Cap',
     totalVolume: 'Total Volume',
     btcDominance: 'BTC Dominance',
 
-    // Time periods
     '1h': '1h',
     '24h': '24h',
     '7d': '7d',
@@ -144,7 +132,6 @@ const translations = {
     '1y': '1y',
   },
   mn: {
-    // Common
     loading: 'Ачааллаж байна...',
     error: 'Алдаа',
     retry: 'Дахин оролдох',
@@ -161,7 +148,6 @@ const translations = {
     english: 'Англи',
     mongolian: 'Монгол',
 
-    // Market Table
     rank: 'Байр',
     name: 'Нэр',
     coin: 'Зоос',
@@ -185,7 +171,6 @@ const translations = {
     liveCryptocurrencyPrices:
       'Шууд криптовалютын үнэ болон зах зээлийн мэдээлэл',
 
-    // Market Overview
     marketOverview: 'Зах зээлийн тойм',
     marketOverviewSubtitle:
       'Бодит цагийн криптовалютын зах зээлийн мэдээлэл болон шинжилгээ',
@@ -204,17 +189,14 @@ const translations = {
     sentiment: 'Сэтгэл санаа',
     optimistic: 'Эерэг',
 
-    // Global Stats
     totalQuoteVolume: 'Нийт худалдааны эзлэхүүн',
     btcDominanceByQuoteVol: 'BTC ноёрхол (худалдааны эзлэхүүнээр)',
     marketsTracked: 'Хянагдаж буй зах зээлүүд',
     spotUsdtPairs: 'Spot (USDT хослолууд)',
 
-    // Top Movers
     topGainers: 'Тэргүүлэгч өсөлттэй',
     topLosers: 'Тэргүүлэгч уналттай',
 
-    // Coin Detail Modal
     overview: 'Тойм',
     chart: 'График',
     statistics: 'Статистик',
@@ -242,13 +224,11 @@ const translations = {
     volumeChange: 'Эзлэхүүний өөрчлөлт',
     marketShare: 'Зах зээлийн эзлэхүүн',
 
-    // Favorites Sheet
     noFavoritesYet: 'Одоогоор дуртай зүйлс байхгүй',
     clickStarToAdd:
       'Дуртай болгохын тулд криптовалютын хажууд байгаа одны дүрс дээр дарна уу.',
     yourFavorites: 'Таны дуртай зүйлс',
 
-    // Pagination
     showing: 'Харуулж байна',
     to: 'хүртэл',
     of: 'нийт',
@@ -259,19 +239,16 @@ const translations = {
     page: 'Хуудас',
     noItemsToDisplay: 'Харуулах зүйл байхгүй',
 
-    // Filters and Settings
     showSparklines: 'Sparkline харуулах',
     currency: 'Валют',
     theme: 'Сэдэв',
     allCoins: 'Бүх зооснууд',
     favoritesOnly: 'Зөвхөн дуртай',
 
-    // Stats
     totalMarketCap: 'Нийт зах зээлийн үнэлгээ',
     totalVolume: 'Нийт эзлэхүүн',
     btcDominance: 'BTC ноёрхол',
 
-    // Time periods
     '1h': '1ц',
     '24h': '24ц',
     '7d': '7х',
@@ -280,9 +257,9 @@ const translations = {
   },
 };
 
-interface I18nProviderProps {
+type I18nProviderProps = Readonly<{
   children: ReactNode;
-}
+}>;
 
 export function I18nProvider({ children }: I18nProviderProps) {
   const language = useSettingsStore((state) => state.language);

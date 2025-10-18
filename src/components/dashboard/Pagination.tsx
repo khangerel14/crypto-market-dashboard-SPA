@@ -1,11 +1,11 @@
 import {
   Pagination as PaginationRoot,
   PaginationContent,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
+  PaginationEllipsis,
 } from '@/components/ui/pagination';
 import {
   Select,
@@ -39,10 +39,17 @@ export default function Pagination({
   const endItem = Math.min(page * pageSize, totalItems);
 
   const getPageNumbers = () => {
+    if (totalPages <= 1) return []; // No pagination needed
+    if (totalPages <= 5) {
+      // Show all pages if total is small
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+
     const delta = 1;
     const range = [];
     const rangeWithDots = [];
 
+    // Get the range of pages around current page
     for (
       let i = Math.max(2, page - delta);
       i <= Math.min(totalPages - 1, page + delta);
@@ -51,17 +58,27 @@ export default function Pagination({
       range.push(i);
     }
 
+    // Always show first page
+    rangeWithDots.push(1);
+
+    // Add ellipsis if needed for start
     if (page - delta > 2) {
-      rangeWithDots.push(1, 'ellipsis-start');
-    } else {
-      rangeWithDots.push(1);
+      rangeWithDots.push('ellipsis-start');
     }
 
+    // Add the range
     rangeWithDots.push(...range);
 
+    // Add ellipsis if needed for end
     if (page + delta < totalPages - 1) {
-      rangeWithDots.push('ellipsis-end', totalPages);
-    } else if (totalPages > 1) {
+      rangeWithDots.push('ellipsis-end');
+    }
+
+    // Always show last page (only if not already included)
+    if (
+      totalPages > 1 &&
+      rangeWithDots[rangeWithDots.length - 1] !== totalPages
+    ) {
       rangeWithDots.push(totalPages);
     }
 
@@ -82,24 +99,6 @@ export default function Pagination({
         <div className='text-sm text-gray-700'>
           {t('showing')} {startItem} {t('to')} {endItem} {t('of')} {totalItems}{' '}
           {t('items')}
-        </div>
-        <div className='flex items-center gap-2'>
-          <span className='text-sm text-gray-700'>{t('itemsPerPage')}</span>
-          <Select
-            value={pageSize.toString()}
-            onValueChange={(value) => onPageSizeChange(Number(value))}
-          >
-            <SelectTrigger className='w-20'>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {pageSizeOptions.map((size) => (
-                <SelectItem key={size} value={size.toString()}>
-                  {size}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
         </div>
       </div>
 

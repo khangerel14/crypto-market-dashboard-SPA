@@ -50,7 +50,6 @@ export function MarketOverview() {
       animate='visible'
       className='space-y-6'
     >
-      {/* Header */}
       <motion.div
         variants={itemVariants}
         className='flex items-center justify-between'
@@ -59,13 +58,10 @@ export function MarketOverview() {
           <h2 className='text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent'>
             {t('marketOverview')}
           </h2>
-          <p className='text-gray-600 mt-1'>
-            {t('marketOverviewSubtitle')}
-          </p>
+          <p className='text-gray-600 mt-1'>{t('marketOverviewSubtitle')}</p>
         </div>
 
         <div className='flex items-center gap-3'>
-          {/* Connection Status */}
           <div className='flex items-center gap-2 px-3 py-1 rounded-full bg-gray-100'>
             <div
               className={`h-2 w-2 rounded-full ${
@@ -77,7 +73,6 @@ export function MarketOverview() {
             </span>
           </div>
 
-          {/* Last Updated */}
           {lastUpdated && (
             <span className='text-xs text-gray-500'>
               Updated {lastUpdated.toLocaleTimeString()}
@@ -86,12 +81,10 @@ export function MarketOverview() {
         </div>
       </motion.div>
 
-      {/* Metrics Grid */}
       <motion.div
         variants={itemVariants}
         className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'
       >
-        {/* Total Market Volume */}
         <Card variant='gradient' glow className='relative overflow-hidden'>
           <div className='absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-full -translate-y-16 translate-x-16' />
           <CardContent className='relative z-10'>
@@ -107,7 +100,6 @@ export function MarketOverview() {
           </CardContent>
         </Card>
 
-        {/* BTC Dominance */}
         <Card variant='gradient' glow className='relative overflow-hidden'>
           <div className='absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-orange-500/10 to-yellow-500/10 rounded-full -translate-y-16 translate-x-16' />
           <CardContent className='relative z-10'>
@@ -130,7 +122,6 @@ export function MarketOverview() {
           </CardContent>
         </Card>
 
-        {/* Active Markets */}
         <Card variant='gradient' glow className='relative overflow-hidden'>
           <div className='absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-green-500/10 to-emerald-500/10 rounded-full -translate-y-16 translate-x-16' />
           <CardContent className='relative z-10'>
@@ -145,7 +136,6 @@ export function MarketOverview() {
           </CardContent>
         </Card>
 
-        {/* Market Status */}
         <Card variant='gradient' glow className='relative overflow-hidden'>
           <div className='absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-purple-500/10 to-pink-500/10 rounded-full -translate-y-16 translate-x-16' />
           <CardContent className='relative z-10'>
@@ -164,15 +154,12 @@ export function MarketOverview() {
                 </span>
               </div>
 
-              <span className='text-xs text-green-600'>
-                {t('trading247')}
-              </span>
+              <span className='text-xs text-green-600'>{t('trading247')}</span>
             </div>
           </CardContent>
         </Card>
       </motion.div>
 
-      {/* Market Health Indicators */}
       <motion.div variants={itemVariants}>
         <Card className='p-6'>
           <div className='flex items-center justify-between mb-4'>
@@ -181,19 +168,14 @@ export function MarketOverview() {
             </h3>
             <div className='flex items-center gap-2'>
               <div className='h-2 w-2 bg-green-500 rounded-full animate-pulse' />
-              <span className='text-sm text-green-600'>
-                Healthy
-              </span>
+              <span className='text-sm text-green-600'>Healthy</span>
             </div>
           </div>
 
           <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
-            {/* Volume Trend */}
             <div className='flex items-center justify-between p-4 bg-gray-50 rounded-lg'>
               <div>
-                <p className='text-sm text-gray-600'>
-                  {t('volumeTrend')}
-                </p>
+                <p className='text-sm text-gray-600'>{t('volumeTrend')}</p>
                 <p className='text-lg font-semibold text-green-600'>
                   {t('increasing')}
                 </p>
@@ -201,12 +183,9 @@ export function MarketOverview() {
               <TrendingUpIcon className='h-6 w-6 text-green-500' />
             </div>
 
-            {/* Market Volatility */}
             <div className='flex items-center justify-between p-4 bg-gray-50 rounded-lg'>
               <div>
-                <p className='text-sm text-gray-600'>
-                  {t('volatility')}
-                </p>
+                <p className='text-sm text-gray-600'>{t('volatility')}</p>
                 <p className='text-lg font-semibold text-yellow-600'>
                   {t('moderate')}
                 </p>
@@ -214,12 +193,9 @@ export function MarketOverview() {
               <BarChart3Icon className='h-6 w-6 text-yellow-500' />
             </div>
 
-            {/* Sentiment */}
             <div className='flex items-center justify-between p-4 bg-gray-50 rounded-lg'>
               <div>
-                <p className='text-sm text-gray-600'>
-                  {t('sentiment')}
-                </p>
+                <p className='text-sm text-gray-600'>{t('sentiment')}</p>
                 <p className='text-lg font-semibold text-blue-600'>
                   {t('optimistic')}
                 </p>

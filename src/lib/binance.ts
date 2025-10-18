@@ -1,23 +1,23 @@
 import axios from 'axios';
 
 export type Rest24hTicker = {
-  symbol: string; // e.g., BTCUSDT
-  lastPrice: string; // c
-  priceChangePercent: string; // P
-  volume: string; // v (base asset)
-  quoteVolume: string; // q (quote asset, e.g., USDT)
-  highPrice: string; // h
-  lowPrice: string; // l
+  symbol: string;
+  lastPrice: string;
+  priceChangePercent: string;
+  volume: string;
+  quoteVolume: string;
+  highPrice: string;
+  lowPrice: string;
 };
 
 export type WsTicker = {
-  s: string; // symbol
-  c: string; // last price
-  P: string; // price change percent
-  v: string; // base volume
-  q: string; // quote volume
-  h: string; // high price
-  l: string; // low price
+  s: string;
+  c: string;
+  P: string;
+  v: string;
+  q: string;
+  h: string;
+  l: string;
 };
 
 export async function fetchAll24hTickers(): Promise<Rest24hTicker[]> {
@@ -40,8 +40,8 @@ export type MarketRow = {
   symbol: string;
   price: number;
   changePct: number;
-  volume: number; // base asset volume
-  quoteVolume: number; // USDT volume when trading against USDT
+  volume: number;
+  quoteVolume: number;
   high: number;
   low: number;
 };
@@ -72,18 +72,18 @@ export function normalizeTicker(t: Rest24hTicker | WsTicker): MarketRow {
 }
 
 export type KlineData = [
-  number, // Open time
-  string, // Open price
-  string, // High price
-  string, // Low price
-  string, // Close price
-  string, // Volume
-  number, // Close time
-  string, // Quote asset volume
-  number, // Number of trades
-  string, // Taker buy base asset volume
-  string, // Taker buy quote asset volume
-  string // Ignore
+  number,
+  string,
+  string,
+  string,
+  string,
+  string,
+  number,
+  string,
+  number,
+  string,
+  string,
+  string
 ];
 
 export async function fetchKlineData(

@@ -5,14 +5,14 @@ import { Chart, ChartConfiguration, registerables } from 'chart.js';
 
 Chart.register(...registerables);
 
-interface SparklineChartProps {
+type SparklineChartProps = Readonly<{
   data: number[];
   width?: number;
   height?: number;
   color?: string;
   positive?: boolean;
   className?: string;
-}
+}>;
 
 export function SparklineChart({
   data,
@@ -25,11 +25,10 @@ export function SparklineChart({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const chartRef = useRef<Chart | null>(null);
 
-  // Capture initial values and never change them
-  const initialData = useMemo(() => data, []);
-  const initialColor = useMemo(() => color, []);
-  const initialPositive = useMemo(() => positive, []);
-  const initialHeight = useMemo(() => height, []);
+  const initialData = useMemo(() => data, [data]);
+  const initialColor = useMemo(() => color, [color]);
+  const initialPositive = useMemo(() => positive, [positive]);
+  const initialHeight = useMemo(() => height, [height]);
 
   useEffect(() => {
     if (!canvasRef.current || initialData.length === 0) return;
@@ -107,7 +106,7 @@ export function SparklineChart({
         chartRef.current.destroy();
       }
     };
-  }, [initialData, initialColor, initialPositive, initialHeight]); // Only depends on initial values
+  }, [initialData, initialColor, initialPositive, initialHeight]);
 
   return (
     <div className={className}>

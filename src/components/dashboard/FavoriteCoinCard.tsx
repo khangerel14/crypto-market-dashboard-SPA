@@ -45,7 +45,6 @@ export const FavoriteCoinCard = memo<FavoriteCoinCardProps>(
       ? 'text-green-600 dark:text-green-400'
       : 'text-red-600 dark:text-red-400';
 
-    // OPTIMIZED: Stable sparkline curve
     const sparklineData = useMemo(() => {
       return Array.from(
         { length: 24 },

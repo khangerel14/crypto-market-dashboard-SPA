@@ -6,33 +6,26 @@ type ChartType = 'line' | 'candle' | 'area';
 type Language = 'en' | 'mn';
 
 interface SettingsState {
-  // Currency & Rates
   currency: Currency;
   rates: Record<Currency, number>;
 
-  // Language
   language: Language;
 
-  // UI Preferences
   compactMode: boolean;
   showSparklines: boolean;
   autoRefresh: boolean;
   refreshInterval: number;
 
-  // Chart Preferences
   defaultChartType: ChartType;
   showVolume: boolean;
   chartTimeframe: string;
 
-  // Notifications
   enableNotifications: boolean;
   priceAlerts: boolean;
 
-  // Favorites
   favorites: string[];
   watchlist: string[];
 
-  // Actions
   setCurrency: (currency: Currency) => void;
   setRates: (rates: Record<Currency, number>) => void;
   setLanguage: (language: Language) => void;
@@ -56,14 +49,13 @@ interface SettingsState {
 export const useSettingsStore = create<SettingsState>()(
   persist(
     (set, get) => ({
-      // Initial state
       currency: 'USD',
       rates: { USD: 1, EUR: 0.85, MNT: 3400 },
       language: 'en',
       compactMode: false,
       showSparklines: true,
       autoRefresh: true,
-      refreshInterval: 30000, // 30 seconds
+      refreshInterval: 30000,
       defaultChartType: 'line',
       showVolume: true,
       chartTimeframe: '1d',
@@ -72,7 +64,6 @@ export const useSettingsStore = create<SettingsState>()(
       favorites: [],
       watchlist: [],
 
-      // Actions
       setCurrency: (currency) => set({ currency }),
       setRates: (rates) => set({ rates }),
       setLanguage: (language) => set({ language }),

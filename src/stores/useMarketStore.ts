@@ -15,25 +15,20 @@ export type SortKey =
   | 'quoteVolume';
 
 interface MarketState {
-  // Data
   rows: MarketRow[];
   isLoading: boolean;
   error: string | null;
   lastUpdated: Date | null;
 
-  // Sorting & Filtering
   sortKey: SortKey;
   sortDir: 'asc' | 'desc';
   query: string;
 
-  // Pagination
   page: number;
   pageSize: number;
 
-  // WebSocket
   wsConnected: boolean;
 
-  // Actions
   setRows: (rows: MarketRow[]) => void;
   setLoading: (loading: boolean) => void;
   setError: (error: string | null) => void;
@@ -43,7 +38,6 @@ interface MarketState {
   updateTicker: (ticker: WsTicker) => void;
   setWsConnected: (connected: boolean) => void;
 
-  // Computed getters
   getFilteredRows: () => MarketRow[];
   getSortedRows: () => MarketRow[];
   getPaginatedRows: () => MarketRow[];
@@ -100,7 +94,6 @@ export const useMarketStore = create<MarketState>()(
       }));
     },
 
-    // Computed getters
     getFilteredRows: () => {
       const { rows, query } = get();
       return rows
@@ -154,10 +147,8 @@ export const useMarketStore = create<MarketState>()(
     },
 
     getInterpolatedSparkline: (symbol: string, currentPrice: number) => {
-      // Generate a simple mock sparkline data for now
-      // In a real implementation, this would fetch historical data and interpolate
       const points = 20;
-      const variation = currentPrice * 0.02; // 2% variation
+      const variation = currentPrice * 0.02;
       const data: number[] = [];
 
       for (let i = 0; i < points; i++) {
@@ -170,7 +161,6 @@ export const useMarketStore = create<MarketState>()(
   }))
 );
 
-// WebSocket connection manager
 let ws: WebSocket | null = null;
 
 export const connectWebSocket = () => {
@@ -211,7 +201,6 @@ export const disconnectWebSocket = () => {
   }
 };
 
-// Initial data fetcher
 export const initializeMarketData = async () => {
   try {
     useMarketStore.getState().setLoading(true);
@@ -223,7 +212,6 @@ export const initializeMarketData = async () => {
     useMarketStore.getState().setRows(normalized);
     useMarketStore.getState().setLoading(false);
 
-    // Connect WebSocket after initial data load
     connectWebSocket();
   } catch (error) {
     useMarketStore

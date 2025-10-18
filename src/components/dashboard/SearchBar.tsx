@@ -4,11 +4,11 @@ import { Search, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 
-interface SearchBarProps {
+type SearchBarProps = Readonly<{
   query: string;
   onQueryChange: (query: string) => void;
   placeholder?: string;
-}
+}>;
 
 export function SearchBar({
   query,

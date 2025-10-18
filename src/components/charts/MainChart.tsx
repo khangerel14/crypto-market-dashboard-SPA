@@ -65,7 +65,6 @@ export function MainChart({
       try {
         setIsLoading(true);
 
-        // Map timeframe to Binance interval
         const intervalMap: Record<string, string> = {
           '1m': '1m',
           '5m': '5m',
@@ -83,7 +82,6 @@ export function MainChart({
           throw new Error(`Unsupported timeframe: ${timeframe}`);
         }
 
-        // Fetch kline data directly from Binance
         const data = await fetchKlineData(symbol, interval, 500);
 
         const formattedData: PriceData[] = data.map((item) => ({
@@ -103,7 +101,6 @@ export function MainChart({
     };
     fetchHistoricalData();
   }, [symbol, timeframe]);
-  // Create/update chart
   useEffect(() => {
     if (!canvasRef.current || priceData.length === 0 || isLoading) return;
 
@@ -274,7 +271,7 @@ export function MainChart({
                     value={convertedPrice}
                     decimals={6}
                     prefix={currencySymbol}
-                    className='text-3xl font-bold text-gray-900'
+                    className='text-3xl max-md:text-xl font-bold text-gray-900'
                   />
                 </div>
                 <div
@@ -296,7 +293,6 @@ export function MainChart({
             </div>
           </div>
           <div className='flex items-center gap-3'>
-            {/* Chart Type Toggle */}
             <div className='flex items-center gap-1 bg-gray-100 rounded-lg p-1'>
               <Button
                 variant={chartType === 'line' ? 'default' : 'ghost'}

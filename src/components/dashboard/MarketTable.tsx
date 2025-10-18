@@ -109,7 +109,6 @@ export function MarketTable({ onCoinSelect }: EnhancedMarketTableProps) {
     'all' | 'favorites' | 'gainers' | 'losers'
   >('all');
 
-  // Get rows reactively from the store state
   const rows = useMarketStore((s) => s.rows);
 
   const filteredRows = useMemo(() => {
@@ -180,7 +179,7 @@ export function MarketTable({ onCoinSelect }: EnhancedMarketTableProps) {
   return (
     <Card>
       <div className='p-6 border-b border-gray-200'>
-        <div className='flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'>
+        <div className='flex flex-col gap-4 md:flex-row md:items-center md:justify-between'>
           <div className='flex items-center gap-4'>
             <div>
               <h3 className='text-xl font-semibold text-gray-900'>
@@ -202,7 +201,7 @@ export function MarketTable({ onCoinSelect }: EnhancedMarketTableProps) {
             </Badge>
           </div>
 
-          <div className='flex items-center gap-3'>
+          <div className='flex items-center gap-3 max-sm:flex-col'>
             <SearchBar query={query} onQueryChange={setQuery} />
             <ViewModeFilter
               viewMode={viewMode}

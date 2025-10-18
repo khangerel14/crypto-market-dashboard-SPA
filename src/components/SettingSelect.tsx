@@ -14,14 +14,14 @@ interface Option {
   label: string;
 }
 
-interface SettingSelectProps {
+type SettingSelectProps = Readonly<{
   label: string;
   options: Option[];
   value: string;
   onChange: (value: string) => void;
   onItemClick?: () => void;
   placeholder?: string;
-}
+}>;
 
 export function SettingSelect({
   label,

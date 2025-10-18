@@ -24,25 +24,23 @@ import { useSettingsStore } from '@/stores/useSettingsStore';
 import { cn } from '@/components/ui/cn';
 import { useI18n } from '@/components/I18nProvider';
 
-interface CoinDetailModalProps {
+type CoinDetailModalProps = Readonly<{
   symbol: string | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-}
+}>;
 
-// Generate mock historical data for demo
 const generateMockPriceHistory = (currentPrice: number, days: number = 30) => {
   const data = [];
-  let price = currentPrice * 0.8; // Start 20% lower
+  let price = currentPrice * 0.8;
 
   for (let i = 0; i < days * 24; i++) {
-    // Hourly data
     const timestamp = new Date(
       Date.now() - (days * 24 - i) * 60 * 60 * 1000
     ).toISOString();
 
-    const volatility = 0.02; // 2% volatility per hour
-    const trend = 0.0008; // Slight upward trend
+    const volatility = 0.02;
+    const trend = 0.0008;
     const randomChange = (Math.random() - 0.5) * volatility;
 
     price = price * (1 + trend + randomChange);
@@ -116,7 +114,6 @@ export function CoinDetailModal({
     <AnimatePresence>
       {open && (
         <>
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -125,7 +122,6 @@ export function CoinDetailModal({
             onClick={() => onOpenChange(false)}
           />
 
-          {/* Modal */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -134,7 +130,6 @@ export function CoinDetailModal({
             className='fixed left-1/2 top-1/2 z-50 w-full max-w-4xl max-h-[90vh] transform -translate-x-1/2 -translate-y-1/2'
           >
             <Card className='border-0 shadow-2xl overflow-hidden'>
-              {/* Header */}
               <CardHeader className='border-b'>
                 <div className='flex items-center justify-between'>
                   <div className='flex items-center gap-4'>
@@ -147,8 +142,6 @@ export function CoinDetailModal({
                         {coin.symbol.replace('USDT', ' / USDT')}
                       </p>
                     </div>
-
-                    {/* Price and Change */}
                     <div className='ml-auto text-right'>
                       <div className='text-2xl font-bold text-gray-900 dark:text-white'>
                         {currency === 'USD'
@@ -203,7 +196,6 @@ export function CoinDetailModal({
                   </div>
                 </div>
 
-                {/* Tabs */}
                 <div className='flex items-center gap-1 mt-4 p-1 bg-gray-100 rounded-lg w-fit'>
                   {tabs.map((tab) => {
                     const Icon = tab.icon;
@@ -238,7 +230,6 @@ export function CoinDetailModal({
                       exit={{ opacity: 0, y: -20 }}
                       className='space-y-6'
                     >
-                      {/* Key Metrics */}
                       <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
                         <Metric
                           label={t('volume24hLabel')}
@@ -275,7 +266,6 @@ export function CoinDetailModal({
                         />
                       </div>
 
-                      {/* Market Information */}
                       <Card>
                         <CardHeader>
                           <CardTitle className='text-lg'>
@@ -368,7 +358,6 @@ export function CoinDetailModal({
                       exit={{ opacity: 0, y: -20 }}
                       className='space-y-6'
                     >
-                      {/* Advanced Statistics */}
                       <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
                         <Card>
                           <CardHeader>

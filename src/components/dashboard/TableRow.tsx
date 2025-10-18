@@ -8,7 +8,10 @@ import { CoinIcon } from '@/components/CoinIcon';
 import { useMarketStore } from '@/stores/useMarketStore';
 import { cn } from '@/components/ui/cn';
 import { TableRow as UITableRow, TableCell } from '@/components/ui/table';
-import { AnimatedNumber, AnimatedPercentage } from '@/components/ui/animated-number';
+import {
+  AnimatedNumber,
+  AnimatedPercentage,
+} from '@/components/ui/animated-number';
 
 type TableRowProps = Readonly<{
   coin: {
@@ -39,11 +42,12 @@ const TableRowComponent = ({
 }: TableRowProps) => {
   const positive = coin.changePct >= 0;
 
-  // Use interpolated sparkline history for smooth updates
-  const getInterpolatedSparkline = useMarketStore((s) => s.getInterpolatedSparkline);
+  const getInterpolatedSparkline = useMarketStore(
+    (s) => s.getInterpolatedSparkline
+  );
   const sparklineData = useMemo(() => {
     const data = getInterpolatedSparkline(coin.symbol, coin.price);
-    // Only return new data if it's actually different to prevent unnecessary re-renders
+
     return data && data.length > 0 ? data : null;
   }, [getInterpolatedSparkline, coin.symbol, coin.price]);
 
@@ -54,14 +58,16 @@ const TableRowComponent = ({
   }, [currency]);
 
   const convertedPrice = useMemo(() => coin.price * rate, [coin.price, rate]);
-  const convertedVolume = useMemo(() => Math.round(coin.quoteVolume * rate), [coin.quoteVolume, rate]);
+  const convertedVolume = useMemo(
+    () => Math.round(coin.quoteVolume * rate),
+    [coin.quoteVolume, rate]
+  );
 
   return (
     <UITableRow
       className='group hover:bg-gray-50/50 cursor-pointer transition-all duration-300 hover:shadow-sm'
       onClick={() => onRowClick(coin.symbol)}
     >
-      {/* Rank & Favorite */}
       <TableCell>
         <div className='flex items-center gap-3'>
           <span className='text-sm text-gray-500 font-mono w-6'>
@@ -102,7 +108,7 @@ const TableRowComponent = ({
       </TableCell>
       <TableCell>
         <div className='flex items-center gap-2 font-mono font-normal text-gray-900'>
-          <AnimatedNumber 
+          <AnimatedNumber
             value={convertedPrice}
             decimals={6}
             className='text-base font-semibold'
@@ -117,23 +123,17 @@ const TableRowComponent = ({
           ) : (
             <ArrowDownIcon className='h-4 w-4 text-red-500' />
           )}
-          <AnimatedPercentage 
-            value={coin.changePct}
-            showSign={true}
-          />
+          <AnimatedPercentage value={coin.changePct} showSign={true} />
         </div>
       </TableCell>
       <TableCell>
         <div className='font-mono text-gray-900'>
-          <AnimatedNumber 
-            value={coin.volume}
-            decimals={0}
-          />
+          <AnimatedNumber value={coin.volume} decimals={0} />
         </div>
       </TableCell>
       <TableCell>
         <div className='flex items-center gap-2 font-mono text-gray-900'>
-          <AnimatedNumber 
+          <AnimatedNumber
             value={convertedVolume}
             decimals={0}
             className='text-base font-semibold'
@@ -142,19 +142,22 @@ const TableRowComponent = ({
         </div>
       </TableCell>
       <TableCell>
-        {showSparklines && sparklineData && Array.isArray(sparklineData) && sparklineData.length > 0 && (
-          <div className='flex items-center justify-end'>
-            <div className='transform transition-all duration-300 hover:scale-105 opacity-70 group-hover:opacity-100'>
-              <SparklineChart
-                data={sparklineData}
-                width={100}
-                height={30}
-                positive={positive}
-                className='transition-all duration-200'
-              />
+        {showSparklines &&
+          sparklineData &&
+          Array.isArray(sparklineData) &&
+          sparklineData.length > 0 && (
+            <div className='flex items-center justify-end'>
+              <div className='transform transition-all duration-300 hover:scale-105 opacity-70 group-hover:opacity-100'>
+                <SparklineChart
+                  data={sparklineData}
+                  width={100}
+                  height={30}
+                  positive={positive}
+                  className='transition-all duration-200'
+                />
+              </div>
             </div>
-          </div>
-        )}
+          )}
       </TableCell>
     </UITableRow>
   );
@@ -162,13 +165,18 @@ const TableRowComponent = ({
 
 // Memoize the component to prevent unnecessary re-renders
 export const TableRow = memo(TableRowComponent, (prevProps, nextProps) => {
-  // Enhanced memoization logic for better performance
-  const priceChanged = Math.abs(prevProps.coin.price - nextProps.coin.price) > (prevProps.coin.price * 0.0001);
-  const changePctChanged = Math.abs(prevProps.coin.changePct - nextProps.coin.changePct) > 0.01;
-  const volumeChanged = Math.abs(prevProps.coin.volume - nextProps.coin.volume) > (prevProps.coin.volume * 0.001);
-  const quoteVolumeChanged = Math.abs(prevProps.coin.quoteVolume - nextProps.coin.quoteVolume) > (prevProps.coin.quoteVolume * 0.001);
-  
-  // Only re-render if there are significant changes
+  const priceChanged =
+    Math.abs(prevProps.coin.price - nextProps.coin.price) >
+    prevProps.coin.price * 0.0001;
+  const changePctChanged =
+    Math.abs(prevProps.coin.changePct - nextProps.coin.changePct) > 0.01;
+  const volumeChanged =
+    Math.abs(prevProps.coin.volume - nextProps.coin.volume) >
+    prevProps.coin.volume * 0.001;
+  const quoteVolumeChanged =
+    Math.abs(prevProps.coin.quoteVolume - nextProps.coin.quoteVolume) >
+    prevProps.coin.quoteVolume * 0.001;
+
   return !(
     priceChanged ||
     changePctChanged ||
